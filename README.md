@@ -1,73 +1,25 @@
-# React + TypeScript + Vite
+# The Dash
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Col's newsletter studio: capture raw observations, develop them into letters, approve, and publish. Built with Next.js 16, Tailwind v4, Postgres/Supabase, Tiptap and React Email.
 
-Currently, two official plugins are available:
+- **Start here:** [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md)
+- **Plan and status:** [`docs/PLAN.md`](docs/PLAN.md)
+- **Architecture and rules:** [`CLAUDE.md`](CLAUDE.md)
+- **Editorial method:** [`.claude/skills/dash-editorial-system/SKILL.md`](.claude/skills/dash-editorial-system/SKILL.md)
+- **Writing playbook:** [`framework/PLAYBOOK.md`](framework/PLAYBOOK.md) (also at `/studio/playbook`)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run locally
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cp .env.example .env.local      # fill in DATABASE_URL, STUDIO_PASSWORD, SESSION_SECRET
+npm install
+npm run db:migrate
+npm run dev                     # http://localhost:3000, studio at /studio
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Checks
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run lint && npm run typecheck && npm run build
+npm run test:e2e                # needs a Postgres database named *_test
 ```
